@@ -58,6 +58,15 @@ uses: ./.github/actions/mcsm-restart.
 
 There is no build step: the image pulls on start, and this step only restarts.
 
+## Tests
+
+~~~bash
+python3 tests/test_restart.py
+~~~
+
+No real panel is touched: a local mock checks the default path,
+--require-running, the env override, and a failed status check.
+
 ## Notes
 
 - The restart call returns immediately. OK means the panel accepted the
