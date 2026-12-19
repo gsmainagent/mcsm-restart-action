@@ -1,0 +1,39 @@
+name: "MCSM restart"
+description: "Trigger a restart of an MCSM instance; docker-deploy-code pulls code on container start."
+inputs:
+  panel-url:
+    description: "Panel base URL, e.g. https://panel.example.com:3443"
+    required: true
+  daemon-id:
+    description: "MCSM daemon (remote) id"
+    required: true
+  instance-id:
+    description: "MCSM instance uuid"
+    required: true
+  api-key:
+    description: "MCSM account API key (pass via secrets)"
+    required: true
+  action:
+    description: "restart (default) or open"
+    required: false
+    default: "restart"
+  timeout-seconds:
+    description: "HTTP timeout in seconds"
+    required: false
+    default: "30"
+runs:
+  using: "composite"
+  steps:
+    - shell: bash
+      env:
+        MCSM_PANEL_URL: ${{ inputs.panel-url }}
+        MCSM_DAEMON_ID: ${{ inputs.daemon-id }}
+        MCSM_INSTANCE_ID: ${{ inputs.instance-id }}
+        MCSM_API_KEY: ${{ inputs.api-key }}
+      run: |
+        python3 "${{ github.action_path }}/restart.py" \
+          --panel-url "$MCSM_PANEL_URL" \
+          --daemon-id "$MCSM_DAEMON_ID" \
+          --instance-id "$MCSM_INSTANCE_ID" \
+          --action "${{ inputs.action }}" \
+          --timeout "${{ inputs.timeout-seconds }}"
