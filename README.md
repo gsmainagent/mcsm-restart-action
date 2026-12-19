@@ -42,7 +42,7 @@ jobs:
   deploy:
     runs-on: ubuntu-latest
     steps:
-      - uses: YOUR-GITHUB-USER/mcsm-restart@v1
+      - uses: gsmainagent/mcsm-restart-action@v1
         with:
           panel-url: https://YOUR-PANEL-HOST:3443
           daemon-id: ${{ secrets.MCSM_DAEMON_ID }}
