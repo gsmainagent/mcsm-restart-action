@@ -17,6 +17,10 @@ inputs:
     description: "restart (default) or open"
     required: false
     default: "restart"
+  require-running:
+    description: "true = exit 3 instead of starting a stopped instance"
+    required: false
+    default: "false"
   timeout-seconds:
     description: "HTTP timeout in seconds"
     required: false
@@ -30,6 +34,7 @@ runs:
         MCSM_DAEMON_ID: ${{ inputs.daemon-id }}
         MCSM_INSTANCE_ID: ${{ inputs.instance-id }}
         MCSM_API_KEY: ${{ inputs.api-key }}
+        MCSM_REQUIRE_RUNNING: ${{ inputs.require-running }}
       run: |
         python3 "${{ github.action_path }}/restart.py" \
           --panel-url "$MCSM_PANEL_URL" \

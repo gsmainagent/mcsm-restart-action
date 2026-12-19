@@ -29,9 +29,12 @@ python3 restart.py --panel-url ... --daemon-id ... --instance-id ...
 Options --key-file / MCSM_KEY_FILE and --key-name / MCSM_KEY_NAME override
 the location and key name. --dry-run prints the redacted request.
 --action open starts a stopped instance instead of restarting it.
+--require-running (or MCSM_REQUIRE_RUNNING=true) checks the status first and
+exits 3 without touching a non-running instance.
 
 Exit codes: 0 = panel accepted; 1 = panel rejected or non-200; 2 = bad
-arguments or missing credentials.
+arguments, missing credentials, or a failed status check; 3 = not running
+(only with --require-running).
 
 ## GitHub Actions
 
@@ -60,9 +63,9 @@ There is no build step: the image pulls on start, and this step only restarts.
 - The restart call returns immediately. OK means the panel accepted the
   request, not that the app is ready.
 - A stopped instance is started, not ignored: MCSM restart is stop (errors
-  ignored) then start. In a transitional state the HTTP call can still return
-  200 while the restart aborts later; that failure only shows in the instance
-  log.
+  ignored) then start. Use --require-running to make that case exit 3 instead.
+  In a transitional state the HTTP call can still return 200 while the restart
+  aborts later; that failure only shows in the instance log.
 - An API key has the same permissions as its account. For CI, prefer a
   low-privilege account bound to that one instance.
 - Instances are addressed by uuid + daemonId; MCSM has no restart-by-name API.
