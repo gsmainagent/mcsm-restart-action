@@ -59,6 +59,10 @@ There is no build step: the image pulls on start, and this step only restarts.
 
 - The restart call returns immediately. OK means the panel accepted the
   request, not that the app is ready.
+- A stopped instance is started, not ignored: MCSM restart is stop (errors
+  ignored) then start. In a transitional state the HTTP call can still return
+  200 while the restart aborts later; that failure only shows in the instance
+  log.
 - An API key has the same permissions as its account. For CI, prefer a
   low-privilege account bound to that one instance.
 - Instances are addressed by uuid + daemonId; MCSM has no restart-by-name API.
